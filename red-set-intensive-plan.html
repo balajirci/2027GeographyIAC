@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Red Set Intensive Plan</title>
+<style>
+  :root{
+    --bg:#f4f4f2; --surface:#ffffff; --surface2:#ececea; --ink:#1c1e22; --muted:#5b6068;
+    --line:#d8d8d3; --accent:#b3231b; --accent-ink:#ffffff; --geo:#1f6f4a; --hist:#8a5a12;
+    --chip:#ececea; --ok:#1f6f4a; --warn:#b3231b; --input-bg:#ffffff;
+    --shadow:0 1px 3px rgba(20,20,20,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#141518; --surface:#1e2024; --surface2:#26282d; --ink:#eceef0; --muted:#a7adb6;
+      --line:#383b41; --accent:#e0574f; --accent-ink:#ffffff; --geo:#4cc38a; --hist:#e0a83e;
+      --chip:#26282d; --ok:#4cc38a; --warn:#e0574f; --input-bg:#17181b;
+      --shadow:0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.45;-webkit-text-size-adjust:100%}
+  .wrap{max-width:860px;margin:0 auto;padding:16px 14px 56px}
+  h1{font-size:26px;line-height:1.15;margin:4px 0 6px;letter-spacing:-.01em}
+  h2{font-size:18px;margin:0 0 10px}
+  h3{font-size:15px;margin:0}
+  p{margin:0}
+  .sub{color:var(--muted);font-size:14px}
+  .tourney{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  .tourney .t{flex:1 1 240px;background:var(--surface);border:1px solid var(--line);
+    border-radius:10px;padding:10px 12px;box-shadow:var(--shadow)}
+  .tourney .t b{display:block;font-size:15px}
+  .tourney .t span{color:var(--muted);font-size:13px}
+  .countdown{background:var(--accent);color:var(--accent-ink);border-radius:12px;
+    padding:14px 16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+  .countdown .big{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+  .countdown .lbl{font-size:13px;opacity:.92}
+  .progressbox{background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    padding:12px 14px;margin-top:12px;box-shadow:var(--shadow)}
+  .progressrow{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;margin-bottom:8px}
+  .progressrow b{font-variant-numeric:tabular-nums}
+  .bar{height:12px;background:var(--surface2);border-radius:6px;overflow:hidden}
+  .bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s ease}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  a.btn,button.btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;
+    border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    font-size:14px;font-weight:600;text-decoration:none;cursor:pointer}
+  a.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  button.btn.danger{color:var(--warn)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;margin-top:16px;box-shadow:var(--shadow)}
+  .card ul{margin:6px 0 0;padding-left:20px}
+  .card li{margin:5px 0;font-size:14.5px}
+  .day{margin-top:22px}
+  .dayhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-bottom:4px}
+  .dayhead h2{margin:0}
+  .daynote{color:var(--muted);font-size:13.5px}
+  .session{background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    padding:12px 14px;margin-top:10px;box-shadow:var(--shadow)}
+  .session.done{opacity:.62}
+  .session.done .stitle{text-decoration:line-through}
+  .srow{display:flex;gap:12px;align-items:flex-start}
+  .srow label.check{flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+    width:44px;height:44px;margin:-6px 0 -6px -6px;cursor:pointer}
+  .srow input[type=checkbox]{width:24px;height:24px;accent-color:var(--accent);cursor:pointer}
+  .sbody{flex:1;min-width:0}
+  .stime{font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+  .stitle{font-size:15.5px;font-weight:650;margin:1px 0 4px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+  .tag{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    padding:3px 8px;border-radius:20px;background:var(--chip);color:var(--muted)}
+  .tag.geo{color:var(--geo)} .tag.hist{color:var(--hist)}
+  .sdesc{font-size:14.5px}
+  .sdesc .terms{color:var(--muted)}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+  .anki{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;
+    background:var(--surface2);border:1px solid var(--line);border-radius:8px;
+    padding:8px 10px;word-break:break-all;flex:1 1 100%}
+  .copybtn{min-height:36px;padding:6px 12px;font-size:13px}
+  table.scores{width:100%;border-collapse:collapse;font-size:14px}
+  table.scores th,table.scores td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+  table.scores th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  table.scores input{width:64px;max-width:100%;min-height:40px;padding:6px 8px;font-size:15px;
+    border:1px solid var(--line);border-radius:8px;background:var(--input-bg);color:var(--ink);
+    font-variant-numeric:tabular-nums}
+  .fade{font-size:12.5px;margin-top:2px}
+  .fade.ok{color:var(--ok)} .fade.bad{color:var(--warn)}
+  .markers{list-style:none;margin:4px 0 0;padding:0}
+  .markers li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line)}
+  .markers li:last-child{border-bottom:none}
+  .markers label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-height:36px;padding:2px 0}
+  .markers input[type=checkbox]{width:22px;height:22px;flex:0 0 auto;accent-color:var(--accent);cursor:pointer}
+  .markers .hint{display:block;color:var(--muted);font-size:13px}
+  .foot{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .foot .sub{flex:1 1 200px}
+  dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);
+    padding:20px;max-width:340px;width:calc(100% - 40px)}
+  dialog::backdrop{background:rgba(0,0,0,.45)}
+  dialog p{margin:0 0 14px;font-size:14.5px}
+  dialog .row{display:flex;gap:8px;justify-content:flex-end}
+  @media (max-width:520px){
+    h1{font-size:23px}
+    .countdown .big{font-size:25px}
+    table.scores input{width:52px}
+    table.scores th,table.scores td{padding:7px 4px}
+  }
+  @media (prefers-reduced-motion: reduce){ .bar>i{transition:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Red Set Intensive Plan</h1>
+  <p class="sub">Abhinav - IAC Regional Championships, Red Set. No Science. Three days of prep, then tournament day.</p>
+
+  <div class="tourney">
+    <div class="t"><b>Geography Bee</b><span>Sat Dec 5, 2026 - 11:00 AM to 2:00 PM ET</span></div>
+    <div class="t"><b>History Bee</b><span>Sat Dec 5, 2026 - 4:00 PM to 7:00 PM ET</span></div>
+  </div>
+
+  <div class="countdown" role="timer" aria-label="Countdown to Geography Bee">
+    <span class="big" id="cd">--</span>
+    <span class="lbl" id="cdlbl">until Geography starts, Sat Dec 5, 11:00 AM ET</span>
+  </div>
+
+  <div class="progressbox">
+    <div class="progressrow"><span>Plan progress</span><b id="ptxt">0 of 18 sessions done</b></div>
+    <div class="bar"><i id="pfill"></i></div>
+    <div class="links">
+      <a class="btn primary" href="https://balajirci.github.io/2027GeographyIAC/study-history.html" target="_blank" rel="noopener">Study dashboard</a>
+      <a class="btn" href="https://balajirci.github.io/2027GeographyIAC/red-geography-coverage-pack.html" target="_blank" rel="noopener">Geo trainer (368)</a>
+      <a class="btn" href="https://balajirci.github.io/2027historyIAC/red-history-coverage-pack.html" target="_blank" rel="noopener">History trainer (544)</a>
+    </div>
+  </div>
+
+  <section class="card" aria-label="Buzz rules">
+    <h2>Buzz rules - non-negotiable</h2>
+    <ul>
+      <li><b>Prelims:</b> buzz on first recognition. Get to 8 and you are done for the round.</li>
+      <li><b>Final:</b> wait one extra clue. Never buzz blank.</li>
+      <li><b>Geography neighbour check</b> before every buzz: Bulgaria not Greece, Shanghai not Hong Kong, Erie not Huron. Name the neighbour, then buzz.</li>
+      <li><b>Simulators:</b> Listen only mode, wired headset. Buzzing stops the voice, like a real moderator.</li>
+      <li><b>Anki:</b> answer out loud in under 8 seconds or it counts as a miss.</li>
+    </ul>
+  </section>
+
+  <!-- WEDNESDAY -->
+  <section class="day" aria-label="Wednesday December 2">
+    <div class="dayhead"><h2>Wed Dec 2 - tonight</h2><span class="daynote">Heavy simulator night. Start now.</span></div>
+
+    <div class="session" data-sid="w1">
+      <div class="srow">
+        <label class="check"><input type="checkbox" data-check="w1" aria-label="Done: Wed History Anki"></label>
+        <div class="sbody">
+          <div class="stime">6:45 - 7:30 PM</div>
+          <div class="stitle">History Anki - Americana + Revolutionary era</div>
+          <div class="tags"><span class="tag hist">History</span><span class="tag">Anki filtered deck</span></div>
+          <p class="sdesc">Filtered deck, Revolutionary / French and Indian era first. <span class="terms">Bunker Hill, Trenton, Brandywine, Valley Forge, Monmouth, King's Mountain, Cowpens, Burgoyne, Cornwallis, Greene, Arnold, Lafayette, von Steuben, John Paul Jones, Quebec 1759.</span> Custom Study / Filtered Deck bypasses the 20/day new-card limit. Answer out loud in under 8 seconds or it is a miss.</p>
+          <div class="actions">
+            <div class="anki" id="anki-w1">deck:"IAC Red Set::History"</div>
+            <button class="btn copybtn" type="button" data-copy="anki-w1">Copy search</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="session" data-sid="w2">
+      <div class="srow">
+        <label class="check"><input type="checkbox" data-check="w2" aria-label="Done: Wed Geography trainer"></label>
+        <div class="sbody">
+          <div class="stime">7:40 - 8:25 PM</div>
+          <div class="stitle">Geography trainer - Confusables + the 8 White deciders</div>
+          <div class="tags"><span class="tag geo">Geography</span><span class="tag">Trainer</span></div>
+          <p class="sdesc">Confusables pairs: <span class="terms">Yellow River / Brahmaputra, Erie / Huron, Hindi / Bengali, Nepal / India, Colombia / Venezuela.</span> White deciders: <span class="terms">Bulgaria, Shanghai, Asian elephant, Erie, Nepal, Colombia, Yellow River, North Carolina.</span> For each one, say the discriminator out loud before you reveal the answer.</p>
+          <div class="actions">
+            <a class="btn" href="https://balajirci.github.io/2027GeographyIAC/red-geography-coverage-pack.html" target="_blank" rel="noopener">Open Red Geography pack</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="session" data-sid="w3">
+      <div class="srow">
+        <label class="check"><input type="checkbox" data-check="w3" aria-label="Done: Wed Geography Simulator 1"></label>
+        <div class="sbody">
+          <div class="stime">8:35 - 9:35 PM</div>
+          <div class="stitle">Geography Simulator 1 - full run</div>
+          <div class="tags"><span class="tag geo">Geography</span><span class="tag">Simulator</span><span class="tag">Listen only</span></div>
+          <p class="sdesc">Full 3 x 30 prelims + final, Listen only, wired headset. Log R1 / R2 / R3 / Final in the score log below when you finish.</p>
+          <div class="actions">
+            <a class="btn" href="https://balajirci.github.io/2027GeographyIAC/red-geography-simulator.html" target="_blank" rel="noopener">Open Red Geography simulator</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="session" data-sid="w4">
+      <div class="srow">
+        <label class="check"><input type="checkbox" data-check="w4" aria-label="Done: Wed review"></label>
+        <div class="sbody">
+          <div class="stime">9:35 - 9:50 PM</div>
+          <div class="stitle">Review Sim 1 misses only</div>
+          <div class="tags"><span class="tag geo">Geography</span><span class="tag">Review</span></div>
+          <p class="sdesc">Misses only - nothing new. Save the CSV. Then stop for the night.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THURSDAY -->
+  <section class="day" aria-label="Thursday December 3">
+    <div class="dayhead"><h2>Thu Dec 3</h2><span class="daynote">Piano 5:00-6:00 PM. Bodha History 8:45-9:45 PM is the evening teaching - nothing after it.</span></div>
+
+    <div class="session" data-sid="t1">
+      <div class="srow">
+        <label class="check"><input type="checkbox" data-check="t1" aria-label="Done: Thu History Anki"></label>
+        <div class="sbody">
+          <div class="stime">4:00 - 4:50 PM</div>
+          <div class="stitle">History Anki - US wars / civics confusables</div>
+          <div class="tags"><span class="tag hist">History</span><span class="tag">Anki filtered deck</span></div>
+          <p class="sdesc"><span class="terms">Saratoga / Yorktown, Trenton / Princeton, Articles / Constitution, Federalists / Anti-Federalists, J. Adams / JQ Adams, T. Roosevelt / FDR, 18th / 21st Amendments.</span> Say the difference out loud before flipping each card.</p>
+          <div class="actions">
+            <div class="anki" id="anki-t1">deck:"IAC Red Set::History"</div>
+            <button class="btn copybtn" type="button" data-copy="anki-t1">Copy search</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="session" data-sid="t2">
+      <div class="srow">
+        <label class="check"><input type="checkbox" data-check="t2" aria-label="Done: Thu History Simulator 1"></label>
+        <div class="sbody">
+          <div class="stime">6:30 - 7:30 PM</div>
+          <div class="stitle">History Simulator 1 - full run</div>
+          <div class="tags"><span class="tag hist">History</span><span class="tag">Simulator</span><span class="tag">Listen only</span></div>
+          <p class="sdesc">Full run, Listen only, wired headset. Log R1 / R2 / R3 / Final in the score log below.</p>
+          <div class="actions">
+            <a class="btn" href="https://balajirci.github.io/2027historyIAC/red-history-simulator.html" target="_blank" rel="noopener">Open Red History simulator</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="session" data-sid="t3">
+      <div class="srow">
+        <label class="check"><input type="checkbox" data-check="t3" aria-label="Done: Thu review"></label>
+        <div class="sbody">
+          <div class="stime">7:30 - 7:50 PM</div>
+          <div class="stitle">Review History Sim 1</div>
+          <div class="tags"><span class="tag hist">History</span><span class="tag">Review</span></div>
+          <p class="sdesc">Final-round wrong buzzes first, then early-taken canon. Nothing else.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="session" data-sid="t4">
+      <div class="srow">
+        <label class="check"><input type="checkbox" data-check="t4" aria-label="Done: Thu Bodha class"></label>
+        <div class="sbody">
+          <div class="stime">8:45 - 9:45 PM</div>
+          <div class="stitle">Bodha History class</div>
+          <div class="tags"><span class="tag hist">History</span><span class="tag">Class</span></div>
+          <p class="sdesc">Treat this as History session 2 for the day. Nothing after Bodha.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRIDAY -->
+  <section class="day" aria-label="Friday December 4">
+    <div class="dayhead"><h2>Fri Dec 4 - confirmation day</h2><span class="daynote">Gowri math 7:30-8:30 PM (confirmed). No new material after the sims. Early bed.</span></div>
+
+    <div class="session" data-sid="f1">
+      <div class="srow">
+        <label class="check"><input type="checkbox" data-check="f1" aria-label="Done: Fri Geography Simulator 2"></label>
+        <div class="sbody">
+          <div class="stime">4:15 - 5:05 PM</div>
+          <div class="stitle">Geography Simulator 2 - full run</div>
+          <div class="tags"><span class="tag geo">Geography</span><span class="tag">Simulator</span><span class="tag">Listen only</span></div>
+          <p class="sdesc">Watch the R3 score specifically. Goal: R3 within 2 of R1 - flat, not front-loaded. Before R3, run the reset routine: stand, water, 30-second pause. If R3 fades, slow the buzz by half a clue, do not guess the neighbour.</p>
+          <div class="actions">
+            <a class="btn" href="https://balajirci.github.io/2027GeographyIAC/red-geography-simulator.html" target="_blank" rel="noopener">Open Red Geography simulator</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="session" data-sid="f2">
+      <div class="srow">
+        <label class="check"><input type="checkbox" data-check="f2" aria-label="Done: Fri History Simulator 2"></label>
+        <div class="sbody">
+          <div class="stime">5:15 - 6:05 PM</div>
+          <div class="stitle">History Simulator 2 - full run</div>
+          <div class="tags"><span class="tag hist">History</span><span class="tag">Simulator</span><span class="tag">Listen only</span></div>
+          <p class="sdesc">Prelims: buzz on first recognition. Final: wait one extra clue. Goal for this run: zero blank buzzes.</p>
+          <div class="actions">
+            <a class="btn" href="https://balajirci.github.io/2027historyIAC/red-history-simulator.html" target="_blank" rel="noopener">Open Red History simulator</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="session" data-sid="f3">
+      <div class="srow">
+        <label class="check"><input type="checkbox" data-check="f3" aria-label="Done: Fri miss lists"></label>
+        <div class="sbody">
+          <div class="stime">6:05 - 7:30 PM</div>
+          <div class="stitle">Miss lists only in Anki + dinner break</div>
+          <div class="tags"><span class="tag">Both</span><span class="tag">Anki</span><span class="tag">Review</span></div>
+          <p class="sdesc">Only the two sims' miss lists, about 15 minutes each, around dinner. No new material. This miss list is Saturday morning's list.</p>
+          <div class="actions">
+            <div class="anki" id="anki-f3">deck:"IAC Red Set::Geography"  /  deck:"IAC Red Set::History"</div>
+            <button class="btn copybtn" type="button" data-copy="anki-f3">Copy searches</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="session" data-sid="f4">
+      <div class="srow">
+        <label class="check"><input type="checkbox" data-check="f4" aria-label="Done: Fri Gowri class"></label>
+        <div class="sbody">
+          <div class="stime">7:30 - 8:30 PM</div>
+          <div class="stitle">Gowri math class</div>
+          <div class="tags"><span class="tag">Class</span></div>
+          <p class="sdesc">Make-up session, confirmed for Friday 7:30 PM.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="session" data-sid="f5">
+      <div class="srow">
+        <label class="check"><input type="checkbox" data-check="f5" aria-label="Done: Fri light close"></label>
+        <div class="sbody">
+          <div class="stime">8:30 - 9:00 PM</div>
+          <div class="stitle">Light close - Anki re-runs, then stop</div>
+          <div class="tags"><span class="tag">Both</span><span class="tag">Anki</span></div>
+          <p class="sdesc">Geo Confusables re-run + History Americana re-run. Both should be over 90% by now - anything under goes on Saturday morning's list. Then stop. Early bed. This is the last session before the bees.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SATURDAY -->
+  <section class="day" aria-label="Saturday December 5 tournament day">
+    <div class="dayhead"><h2>Sat Dec 5 - tournament day</h2><span class="daynote">No full simulator today. Protect R1 energy.</span></div>
+
+    <div class="session" data-sid="s1">
+      <div class="srow">
+        <label class="check"><input type="checkbox" data-check="s1" aria-label="Done: Sat morning Anki"></label>
+        <div class="sbody">
+          <div class="stime">8:30 - 9:15 AM</div>
+          <div class="stitle">Anki - Friday miss list only</div>
+          <div class="tags"><span class="tag">Both</span><span class="tag">Anki filtered deck</span></div>
+          <p class="sdesc">Only Friday's missed list. No simulator, no new cards.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="session" data-sid="s2">
+      <div class="srow">
+        <label class="check"><input type="checkbox" data-check="s2" aria-label="Done: Sat breakfast and checks"></label>
+        <div class="sbody">
+          <div class="stime">9:15 - 10:30 AM</div>
+          <div class="stitle">Breakfast + tech check, then quiet</div>
+          <div class="tags"><span class="tag">Prep</span></div>
+          <p class="sdesc">Breakfast, Good Buzz test, hands-on-camera / audio check. Then quiet until the bee.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="session" data-sid="s3">
+      <div class="srow">
+        <label class="check"><input type="checkbox" data-check="s3" aria-label="Done: Geography Bee"></label>
+        <div class="sbody">
+          <div class="stime">11:00 AM - 2:00 PM</div>
+          <div class="stitle">GEOGRAPHY BEE</div>
+          <div class="tags"><span class="tag geo">Geography</span><span class="tag">Tournament</span></div>
+          <p class="sdesc">Prelims: first recognition, get to 8. Round 3: reset routine before Q1. Neighbour check before every buzz.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="session" data-sid="s4">
+      <div class="srow">
+        <label class="check"><input type="checkbox" data-check="s4" aria-label="Done: Sat rest and spotter"></label>
+        <div class="sbody">
+          <div class="stime">2:00 - 3:30 PM</div>
+          <div class="stitle">Lunch + rest, then 20-min Americana spotter at 3:30</div>
+          <div class="tags"><span class="tag hist">History</span><span class="tag">Rest</span></div>
+          <p class="sdesc">No History cramming in the gap. At 3:30 PM, one 20-minute Americana spotter pass in the History pack - that is all.</p>
+          <div class="actions">
+            <a class="btn" href="https://balajirci.github.io/2027historyIAC/red-history-coverage-pack.html" target="_blank" rel="noopener">Open Red History pack</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="session" data-sid="s5">
+      <div class="srow">
+        <label class="check"><input type="checkbox" data-check="s5" aria-label="Done: History Bee"></label>
+        <div class="sbody">
+          <div class="stime">4:00 - 7:00 PM</div>
+          <div class="stitle">HISTORY BEE</div>
+          <div class="tags"><span class="tag hist">History</span><span class="tag">Tournament</span></div>
+          <p class="sdesc">Prelims: first recognition, get to 8. Final: one extra clue, never buzz blank.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCORE LOG -->
+  <section class="card" aria-label="Simulator score log">
+    <h2>Simulator score log</h2>
+    <p class="sub" style="margin-bottom:10px">Type scores in after each run. They save on this device automatically. Judge the plan by these runs, not by minutes studied.</p>
+    <div style="overflow-x:auto">
+    <table class="scores">
+      <thead><tr><th>Run</th><th>R1</th><th>R2</th><th>R3</th><th>Final</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>Geo Sim 1</b><div class="sub">Wed night</div><div class="fade" id="fade-geo1"></div></td>
+          <td><input type="number" inputmode="numeric" min="0" data-score="geo1-r1" aria-label="Geo Sim 1 round 1"></td>
+          <td><input type="number" inputmode="numeric" min="0" data-score="geo1-r2" aria-label="Geo Sim 1 round 2"></td>
+          <td><input type="number" inputmode="numeric" min="0" data-score="geo1-r3" aria-label="Geo Sim 1 round 3"></td>
+          <td><input type="number" inputmode="numeric" min="0" data-score="geo1-f" aria-label="Geo Sim 1 final"></td>
+        </tr>
+        <tr>
+          <td><b>Hist Sim 1</b><div class="sub">Thu evening</div></td>
+          <td><input type="number" inputmode="numeric" min="0" data-score="hist1-r1" aria-label="History Sim 1 round 1"></td>
+          <td><input type="number" inputmode="numeric" min="0" data-score="hist1-r2" aria-label="History Sim 1 round 2"></td>
+          <td><input type="number" inputmode="numeric" min="0" data-score="hist1-r3" aria-label="History Sim 1 round 3"></td>
+          <td><input type="number" inputmode="numeric" min="0" data-score="hist1-f" aria-label="History Sim 1 final"></td>
+        </tr>
+        <tr>
+          <td><b>Geo Sim 2</b><div class="sub">Fri afternoon</div><div class="fade" id="fade-geo2"></div></td>
+          <td><input type="number" inputmode="numeric" min="0" data-score="geo2-r1" aria-label="Geo Sim 2 round 1"></td>
+          <td><input type="number" inputmode="numeric" min="0" data-score="geo2-r2" aria-label="Geo Sim 2 round 2"></td>
+          <td><input type="number" inputmode="numeric" min="0" data-score="geo2-r3" aria-label="Geo Sim 2 round 3"></td>
+          <td><input type="number" inputmode="numeric" min="0" data-score="geo2-f" aria-label="Geo Sim 2 final"></td>
+        </tr>
+        <tr>
+          <td><b>Hist Sim 2</b><div class="sub">Fri afternoon</div></td>
+          <td><input type="number" inputmode="numeric" min="0" data-score="hist2-r1" aria-label="History Sim 2 round 1"></td>
+          <td><input type="number" inputmode="numeric" min="0" data-score="hist2-r2" aria-label="History Sim 2 round 2"></td>
+          <td><input type="number" inputmode="numeric" min="0" data-score="hist2-r3" aria-label="History Sim 2 round 3"></td>
+          <td><input type="number" inputmode="numeric" min="0" data-score="hist2-f" aria-label="History Sim 2 final"></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <!-- READY MARKERS -->
+  <section class="card" aria-label="Ready markers">
+    <h2>Ready markers - Friday night check</h2>
+    <p class="sub">Tick each one only when it is actually true. If all four hit, he is ready - stop. Extra hours after that hurt more than help, especially with the Dec 6 piano recital.</p>
+    <ul class="markers">
+      <li><label><input type="checkbox" data-check="m1"><span>Geo sim R3 within 2 of R1<span class="hint" id="hint-m1">Reads from the Geo Sim 2 scores above once both are entered.</span></span></label></li>
+      <li><label><input type="checkbox" data-check="m2"><span>Geo Confusables 100% in Anki<span class="hint">Every pair answered with the discriminator, no misses.</span></span></label></li>
+      <li><label><input type="checkbox" data-check="m3"><span>History Americana filtered deck over 90%<span class="hint">Revolutionary era + presidents + amendments.</span></span></label></li>
+      <li><label><input type="checkbox" data-check="m4"><span>Zero blank buzzes across both Friday sims<span class="hint">Geo Sim 2 and Hist Sim 2 - every buzz had an answer behind it.</span></span></label></li>
+    </ul>
+  </section>
+
+  <div class="foot">
+    <p class="sub">Ticks and scores are saved in this browser only (localStorage), so this same file works dropped into GitHub Pages. Use the same browser Abhinav ticks from.</p>
+    <button class="btn danger" type="button" id="resetBtn">Reset plan</button>
+  </div>
+
+</div>
+
+<dialog id="resetDlg" aria-label="Confirm reset">
+  <p><b>Reset the whole plan?</b><br>All ticks, ready markers, and simulator scores on this device will be cleared. This cannot be undone.</p>
+  <div class="row">
+    <button class="btn" type="button" id="resetCancel">Cancel</button>
+    <button class="btn danger" type="button" id="resetGo">Reset everything</button>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var KEY = "redset-plan-v1";
+  var state = {checks:{}, scores:{}};
+  try { var raw = localStorage.getItem(KEY); if (raw) state = JSON.parse(raw) || state; } catch(e){}
+  if (!state.checks) state.checks = {};
+  if (!state.scores) state.scores = {};
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+
+  var boxes = Array.prototype.slice.call(document.querySelectorAll("[data-check]"));
+  var sessionBoxes = boxes.filter(function(b){ return b.getAttribute("data-check").charAt(0) !== "m"; });
+
+  function paintProgress(){
+    var done = sessionBoxes.filter(function(b){ return b.checked; }).length;
+    document.getElementById("ptxt").textContent = done + " of " + sessionBoxes.length + " sessions done";
+    document.getElementById("pfill").style.width = (sessionBoxes.length ? (done/sessionBoxes.length*100) : 0) + "%";
+    boxes.forEach(function(b){
+      var card = b.closest(".session");
+      if (card) card.classList.toggle("done", b.checked);
+    });
+  }
+  boxes.forEach(function(b){
+    var id = b.getAttribute("data-check");
+    b.checked = !!state.checks[id];
+    b.addEventListener("change", function(){ state.checks[id] = b.checked; save(); paintProgress(); });
+  });
+
+  var inputs = Array.prototype.slice.call(document.querySelectorAll("[data-score]"));
+  function fade(id, r1id, r3id){
+    var el = document.getElementById(id); if (!el) return;
+    var r1 = state.scores[r1id], r3 = state.scores[r3id];
+    if (r1 === undefined || r1 === "" || r3 === undefined || r3 === "") { el.textContent = ""; el.className = "fade"; return; }
+    var d = Number(r3) - Number(r1);
+    if (d >= -2) { el.textContent = "R3 fade check: PASS (R3 is " + (d===0 ? "level with" : (d>0 ? d + " above" : Math.abs(d) + " below")) + " R1)"; el.className = "fade ok"; }
+    else { el.textContent = "R3 fade check: R3 is " + Math.abs(d) + " below R1 - stamina/attention, slow the buzz"; el.className = "fade bad"; }
+  }
+  function paintScores(){
+    fade("fade-geo1","geo1-r1","geo1-r3");
+    fade("fade-geo2","geo2-r1","geo2-r3");
+    var hint = document.getElementById("hint-m1");
+    var r1 = state.scores["geo2-r1"], r3 = state.scores["geo2-r3"];
+    if (r1 !== undefined && r1 !== "" && r3 !== undefined && r3 !== "") {
+      var d = Number(r3) - Number(r1);
+      hint.textContent = d >= -2 ? "Geo Sim 2: R3 " + r3 + " vs R1 " + r1 + " - within 2. Marker met on scores." : "Geo Sim 2: R3 " + r3 + " vs R1 " + r1 + " - gap of " + Math.abs(d) + ", not yet within 2.";
+    }
+  }
+  inputs.forEach(function(inp){
+    var id = inp.getAttribute("data-score");
+    if (state.scores[id] !== undefined) inp.value = state.scores[id];
+    inp.addEventListener("input", function(){ state.scores[id] = inp.value; save(); paintScores(); });
+  });
+  paintProgress(); paintScores();
+
+  document.querySelectorAll("[data-copy]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var el = document.getElementById(btn.getAttribute("data-copy"));
+      var txt = el ? el.textContent.trim() : "";
+      function done(){ var o = btn.textContent; btn.textContent = "Copied"; setTimeout(function(){ btn.textContent = o; }, 1400); }
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, done); }
+      else {
+        var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta);
+        ta.select(); try { document.execCommand("copy"); } catch(e){} document.body.removeChild(ta); done();
+      }
+    });
+  });
+
+  var dlg = document.getElementById("resetDlg");
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    if (dlg.showModal) dlg.showModal(); else doReset();
+  });
+  document.getElementById("resetCancel").addEventListener("click", function(){ dlg.close(); });
+  document.getElementById("resetGo").addEventListener("click", function(){ dlg.close(); doReset(); });
+  function doReset(){
+    state = {checks:{}, scores:{}}; save();
+    boxes.forEach(function(b){ b.checked = false; });
+    inputs.forEach(function(i){ i.value = ""; });
+    paintProgress(); paintScores();
+  }
+
+  var target = Date.UTC(2026, 11, 5, 16, 0, 0); // Dec 5 2026, 11:00 AM ET (EST = UTC-5)
+  var cd = document.getElementById("cd"), lbl = document.getElementById("cdlbl");
+  function tick(){
+    var ms = target - Date.now();
+    if (ms <= 0) { cd.textContent = "Bee day"; lbl.textContent = "Geography 11 AM-2 PM, History 4-7 PM. Good luck, Abhinav."; return; }
+    var s = Math.floor(ms/1000), d = Math.floor(s/86400), h = Math.floor(s%86400/3600), m = Math.floor(s%3600/60), sec = s%60;
+    cd.textContent = d + "d " + h + "h " + m + "m " + (sec<10?"0":"") + sec + "s";
+    setTimeout(tick, 1000);
+  }
+  tick();
+})();
+</script>
+</body>
+</html>
